@@ -1,0 +1,95 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab3/doctors"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detail Dokter</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div *ngIf="loading" class="loading-container">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+  </div>
+
+  <div *ngIf="!loading && doctor" class="detail-container">
+    <!-- Doctor Profile -->
+    <ion-card class="profile-card">
+      <ion-card-content>
+        <div class="profile-header">
+          <div class="photo">
+            <ion-icon *ngIf="!doctor.photo" name="person-circle-outline"></ion-icon>
+            <img *ngIf="doctor.photo" [src]="doctor.photo" [alt]="doctor.full_name">
+          </div>
+          <h2>{{doctor.full_name}}</h2>
+          <p class="specialization">{{doctor.specialization_name}}</p>
+          <ion-badge [color]="doctor.status === 'available' ? 'success' : 'medium'">
+            {{getStatusLabel(doctor.status)}}
+          </ion-badge>
+        </div>
+
+        <div class="profile-details">
+          <div class="detail-row" *ngIf="doctor.qualification">
+            <ion-icon name="school-outline"></ion-icon>
+            <span>{{doctor.qualification}}</span>
+          </div>
+          <div class="detail-row">
+            <ion-icon name="time-outline"></ion-icon>
+            <span>{{doctor.experience_years}} tahun pengalaman</span>
+          </div>
+          <div class="detail-row" *ngIf="doctor.rating">
+            <ion-icon name="star" color="warning"></ion-icon>
+            <span>Rating: {{doctor.rating}}/5</span>
+          </div>
+          <div class="detail-row">
+            <ion-icon name="cash-outline"></ion-icon>
+            <span>{{formatCurrency(doctor.consultation_fee)}}</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Schedule -->
+    <ion-card class="schedule-card" *ngIf="doctor.schedule && doctor.schedule.length > 0">
+      <ion-card-header>
+        <ion-card-title>Jadwal Praktik</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-list lines="none">
+          <ion-item *ngFor="let schedule of doctor.schedule">
+            <ion-label>
+              <h3>{{getDayLabel(schedule.day_of_week)}}</h3>
+              <p>{{schedule.start_time}} - {{schedule.end_time}}</p>
+            </ion-label>
+            <ion-icon *ngIf="schedule.is_available" name="checkmark-circle" color="success" slot="end"></ion-icon>
+          </ion-item>
+        </ion-list>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Contact -->
+    <ion-card class="contact-card">
+      <ion-card-header>
+        <ion-card-title>Kontak</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <!-- Booking Button -->
+        <ion-button expand="block" (click)="bookAppointment()" class="booking-btn">
+          <ion-icon name="calendar-outline" slot="start"></ion-icon>
+          Buat Janji Temu
+        </ion-button>
+
+        <div class="contact-actions">
+          <ion-button *ngIf="doctor.phone" fill="outline" (click)="callDoctor()">
+            <ion-icon name="call-outline" slot="start"></ion-icon>
+            Hubungi
+          </ion-button>
+          <ion-button *ngIf="doctor.email" fill="outline" (click)="emailDoctor()">
+            <ion-icon name="mail-outline" slot="start"></ion-icon>
+            Email
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

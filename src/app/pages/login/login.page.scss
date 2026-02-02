@@ -1,0 +1,265 @@
+.login-page {
+    --background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+
+    .login-container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .logo-section {
+        text-align: center;
+        margin-bottom: 30px;
+        animation: fadeInDown 0.8s ease;
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 15px;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+        }
+
+        .app-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0 0 8px 0;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .app-tagline {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.9);
+            margin: 0;
+        }
+    }
+
+    .login-card {
+        width: 100%;
+        max-width: 450px;
+        border-radius: 24px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        animation: fadeInUp 0.8s ease;
+        --background: var(--serenity-card-bg);
+
+        ion-card-content {
+            padding: 32px 24px;
+        }
+
+        .card-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--serenity-text-primary);
+            margin: 0 0 8px 0;
+            text-align: center;
+        }
+
+        .card-subtitle {
+            font-size: 15px;
+            color: var(--serenity-text-secondary);
+            text-align: center;
+            margin: 0 0 32px 0;
+        }
+    }
+
+    .input-item {
+        --background: var(--serenity-background);
+        --border-radius: 12px;
+        --padding-start: 16px;
+        --padding-end: 16px;
+        margin-bottom: 12px;
+        border: 1px solid #e5e7eb;
+
+        ion-icon {
+            margin-right: 12px;
+            font-size: 20px;
+        }
+
+        ion-input {
+            --placeholder-color: var(--serenity-text-secondary);
+            font-size: 15px;
+        }
+
+        .password-toggle {
+            cursor: pointer;
+            color: var(--serenity-gray);
+            font-size: 22px;
+            padding: 8px;
+            margin: 0;
+        }
+    }
+
+    .error-message {
+        margin-top: -8px;
+        margin-bottom: 12px;
+        padding-left: 12px;
+
+        small {
+            font-size: 13px;
+        }
+    }
+
+    .error-banner {
+        background: rgba(239, 68, 68, 0.1);
+        border-left: 4px solid var(--ion-color-danger);
+        padding: 12px 16px;
+        border-radius: 8px;
+        margin-bottom: 16px;
+
+        p {
+            margin: 0;
+            font-size: 14px;
+        }
+    }
+
+    .options-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 20px 0;
+
+        .checkbox-item {
+            --padding-start: 0;
+            --inner-padding-end: 0;
+            --background: transparent;
+            flex: 0 0 auto;
+
+            ion-checkbox {
+                margin-right: 8px;
+            }
+
+            ion-label {
+                margin-left: 0;
+                font-size: 14px;
+                color: var(--serenity-text-secondary);
+                white-space: nowrap;
+            }
+        }
+
+        .forgot-link {
+            font-size: 14px;
+            color: var(--serenity-green);
+            text-decoration: none;
+            font-weight: 500;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    .login-button {
+        --background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        --border-radius: 12px;
+        --box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+        height: 52px;
+        font-size: 16px;
+        font-weight: 600;
+        margin-top: 24px;
+        text-transform: none;
+        letter-spacing: 0.5px;
+
+        &:hover {
+            --background: linear-gradient(135deg, #059669 0%, #047857 100%);
+        }
+
+        ion-spinner {
+            margin-right: 8px;
+        }
+    }
+
+    .register-section {
+        text-align: center;
+        margin-top: 24px;
+        padding-top: 24px;
+        border-top: 1px solid #e5e7eb;
+
+        p {
+            font-size: 15px;
+            color: var(--serenity-text-secondary);
+            margin: 0;
+        }
+
+        .register-link {
+            color: var(--serenity-green);
+            text-decoration: none;
+            font-weight: 600;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    .footer {
+        text-align: center;
+        margin-top: 32px;
+        animation: fadeIn 1s ease 0.5s both;
+
+        p {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.8);
+            margin: 0;
+        }
+    }
+}
+
+// Animations
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+// Responsive
+@media (max-width: 576px) {
+    .login-page {
+        .logo-section {
+            .logo {
+                width: 100px;
+                height: 100px;
+            }
+
+            .app-title {
+                font-size: 24px;
+            }
+        }
+
+        .login-card {
+            ion-card-content {
+                padding: 24px 20px;
+            }
+        }
+    }
+}

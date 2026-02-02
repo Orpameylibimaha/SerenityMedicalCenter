@@ -1,0 +1,162 @@
+.filter-toolbar {
+    --background: white;
+    --border-style: solid;
+    --border-width: 0 0 1px 0;
+    --border-color: #e0e0e0;
+}
+
+.filter-chips {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px;
+    overflow-x: auto;
+
+    ion-chip {
+        flex-shrink: 0;
+        margin: 0;
+    }
+}
+
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 60vh;
+
+    ion-spinner {
+        margin-bottom: 16px;
+    }
+
+    p {
+        color: var(--serenity-text-secondary);
+    }
+}
+
+.medications-container {
+    padding: 8px;
+
+    .empty-state {
+        text-align: center;
+        padding: 80px 24px;
+
+        ion-icon {
+            font-size: 80px;
+            color: var(--ion-color-medium);
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0 0 8px 0;
+        }
+
+        p {
+            font-size: 14px;
+            color: var(--serenity-text-secondary);
+            margin: 0;
+        }
+    }
+
+    .medication-card {
+        margin: 8px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+        &.out-of-stock {
+            opacity: 0.7;
+            background: var(--ion-color-light);
+        }
+
+        .medication-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+
+            .info {
+                flex: 1;
+
+                h3 {
+                    font-size: 17px;
+                    font-weight: 700;
+                    color: var(--serenity-text-primary);
+                    margin: 0 0 4px 0;
+                }
+
+                .generic {
+                    font-size: 13px;
+                    color: var(--serenity-text-secondary);
+                    font-style: italic;
+                    margin: 0;
+                }
+            }
+
+            ion-badge {
+                flex-shrink: 0;
+            }
+        }
+
+        .medication-details {
+            .detail-item {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                margin-bottom: 8px;
+                font-size: 14px;
+                color: var(--serenity-text-secondary);
+
+                ion-icon {
+                    font-size: 16px;
+                }
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+            }
+        }
+
+        .medication-footer {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--ion-color-light);
+
+            .price {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+
+                .label {
+                    font-size: 13px;
+                    color: var(--serenity-text-secondary);
+                }
+
+                .amount {
+                    font-size: 17px;
+                    font-weight: 700;
+                    color: var(--ion-color-primary);
+                }
+            }
+        }
+
+        .description {
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--ion-color-light);
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--serenity-text-secondary);
+        }
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .filter-toolbar {
+        --background: var(--ion-background-color);
+    }
+
+    .medications-container .medication-card {
+        background: var(--ion-item-background);
+    }
+}

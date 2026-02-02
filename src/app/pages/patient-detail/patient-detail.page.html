@@ -1,0 +1,177 @@
+<ion-header [translucent]="true">
+    <ion-toolbar color="primary">
+        <ion-buttons slot="start">
+            <ion-back-button defaultHref="/tabs/tab2"></ion-back-button>
+        </ion-buttons>
+        <ion-title>Detail Pasien</ion-title>
+        <ion-buttons slot="end">
+            <ion-button (click)="editPatient()">
+                <ion-icon slot="icon-only" name="create-outline"></ion-icon>
+            </ion-button>
+            <ion-button (click)="deletePatient()">
+                <ion-icon slot="icon-only" name="trash-outline"></ion-icon>
+            </ion-button>
+        </ion-buttons>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="patient-detail-content">
+    <!-- Loading State -->
+    <div *ngIf="isLoading" class="loading-container">
+        <ion-spinner name="crescent" color="primary"></ion-spinner>
+        <p>Memuat data pasien...</p>
+    </div>
+
+    <!-- Patient Detail -->
+    <div *ngIf="!isLoading && patient" class="patient-detail">
+        <!-- Patient Header -->
+        <div class="patient-header-section">
+            <ion-avatar class="patient-avatar-large">
+                <ion-icon name="person-circle"></ion-icon>
+            </ion-avatar>
+            <h1>{{ patient.full_name }}</h1>
+            <p class="mrn">{{ patient.medical_record_number }}</p>
+            <ion-badge [color]="getStatusColor(patient.status)">
+                {{ getStatusText(patient.status) }}
+            </ion-badge>
+        </div>
+
+        <!-- Personal Information -->
+        <ion-card class="info-card">
+            <ion-card-header>
+                <ion-card-title>
+                    <ion-icon name="person-outline" color="primary"></ion-icon>
+                    Informasi Pribadi
+                </ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+                <ion-list lines="none">
+                    <ion-item>
+                        <ion-label>
+                            <p class="label">Tanggal Lahir</p>
+                            <h3>{{ patient.date_of_birth | date: 'dd MMMM yyyy' }}</h3>
+                        </ion-label>
+                    </ion-item>
+                    <ion-item>
+                        <ion-label>
+                            <p class="label">Umur</p>
+                            <h3>{{ calculateAge(patient.date_of_birth) }} tahun</h3>
+                        </ion-label>
+                    </ion-item>
+                    <ion-item>
+                        <ion-label>
+                            <p class="label">Jenis Kelamin</p>
+                            <h3>{{ patient.gender === 'male' ? 'Laki-laki' : 'Perempuan' }}</h3>
+                        </ion-label>
+                    </ion-item>
+                    <ion-item>
+                        <ion-label>
+                            <p class="label">Telepon</p>
+                            <h3>{{ patient.phone }}</h3>
+                        </ion-label>
+                    </ion-item>
+                    <ion-item *ngIf="patient.email">
+                        <ion-label>
+                            <p class="label">Email</p>
+                            <h3>{{ patient.email }}</h3>
+                        </ion-label>
+                    </ion-item>
+                    <ion-item *ngIf="patient.address">
+                        <ion-label>
+                            <p class="label">Alamat</p>
+                            <h3>{{ patient.address }}</h3>
+                        </ion-label>
+                    </ion-item>
+                </ion-list>
+            </ion-card-content>
+        </ion-card>
+
+        <!-- Medical Information -->
+        <ion-card class="info-card">
+            <ion-card-header>
+                <ion-card-title>
+                    <ion-icon name="medical-outline" color="primary"></ion-icon>
+                    Informasi Medis
+                </ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+                <ion-list lines="none">
+                    <ion-item *ngIf="patient.blood_type">
+                        <ion-label>
+                            <p class="label">Golongan Darah</p>
+                            <h3>{{ patient.blood_type }}</h3>
+                        </ion-label>
+                    </ion-item>
+                    <ion-item *ngIf="patient.allergies">
+                        <ion-label>
+                            <p class="label">Alergi</p>
+                            <h3>{{ patient.allergies }}</h3>
+                        </ion-label>
+                    </ion-item>
+                    <ion-item *ngIf="patient.emergency_contact_name">
+                        <ion-label>
+                            <p class="label">Kontak Darurat</p>
+                            <h3>{{ patient.emergency_contact_name }}</h3>
+                        </ion-label>
+                    </ion-item>
+                    <ion-item *ngIf="patient.emergency_contact_phone">
+                        <ion-label>
+                            <p class="label">Telepon Darurat</p>
+                            <h3>{{ patient.emergency_contact_phone }}</h3>
+                        </ion-label>
+                    </ion-item>
+                </ion-list>
+            </ion-card-content>
+        </ion-card>
+
+        <!-- Admission Status (if inpatient) -->
+        <ion-card *ngIf="patient.admission_status === 'admitted'" class="info-card">
+            <ion-card-header>
+                <ion-card-title>
+                    <ion-icon name="bed-outline" color="warning"></ion-icon>
+                    Status Rawat Inap
+                </ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+                <ion-list lines="none">
+                    <ion-item>
+                        <ion-label>
+                            <p class="label">Nomor Kamar</p>
+                            <h3>{{ patient.room_number }}</h3>
+                        </ion-label>
+                    </ion-item>
+                    <ion-item>
+                        <ion-label>
+                            <p class="label">Tanggal Masuk</p>
+                            <h3>{{ patient.admission_date | date: 'dd MMMM yyyy' }}</h3>
+                        </ion-label>
+                    </ion-item>
+                </ion-list>
+            </ion-card-content>
+        </ion-card>
+
+        <!-- Medical History -->
+        <ion-card class="info-card">
+            <ion-card-header>
+                <ion-card-title>
+                    <ion-icon name="document-text-outline" color="primary"></ion-icon>
+                    Riwayat Medis
+                </ion-card-title>
+            </ion-card-header>
+            <ion-card-content>
+                <div *ngIf="medicalRecords.length === 0" class="empty-section">
+                    <p>Belum ada riwayat medis tercatat</p>
+                </div>
+                <ion-list *ngIf="medicalRecords.length > 0" lines="full">
+                    <ion-item *ngFor="let record of medicalRecords">
+                        <ion-label>
+                            <h3>{{ record.diagnosis }}</h3>
+                            <p class="record-date">{{ record.visit_date | date: 'dd MMM yyyy' }}</p>
+                            <p class="doctor-name">{{ record.doctor_name }}</p>
+                        </ion-label>
+                    </ion-item>
+                </ion-list>
+            </ion-card-content>
+        </ion-card>
+    </div>
+</ion-content>

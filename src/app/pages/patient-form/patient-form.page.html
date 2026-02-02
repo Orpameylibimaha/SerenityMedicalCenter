@@ -1,0 +1,157 @@
+<ion-header [translucent]="true">
+    <ion-toolbar color="primary">
+        <ion-buttons slot="start">
+            <ion-back-button
+                [defaultHref]="isEditMode ? '/tabs/tab2/detail/' + patientId : '/tabs/tab2'"></ion-back-button>
+        </ion-buttons>
+        <ion-title>{{ isEditMode ? 'Edit Pasien' : 'Tambah Pasien' }}</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="patient-form-content">
+    <form [formGroup]="patientForm" (ngSubmit)="onSubmit()">
+
+        <!-- Personal Information Section -->
+        <div class="form-section">
+            <div class="section-header">
+                <ion-icon name="person-outline" color="primary"></ion-icon>
+                <h2>Informasi Pribadi</h2>
+            </div>
+
+            <ion-list lines="full" class="form-list">
+                <ion-item>
+                    <ion-label position="stacked">Nama Lengkap <span class="required">*</span></ion-label>
+                    <ion-input formControlName="full_name" type="text" placeholder="Masukkan nama lengkap"></ion-input>
+                    <ion-note slot="error"
+                        *ngIf="patientForm.get('full_name')?.invalid && patientForm.get('full_name')?.touched">
+                        Nama lengkap wajib diisi
+                    </ion-note>
+                </ion-item>
+
+                <ion-item>
+                    <ion-label position="stacked">Tanggal Lahir <span class="required">*</span></ion-label>
+                    <ion-input
+                        [value]="patientForm.get('date_of_birth')?.value ? formatDisplayDate(patientForm.get('date_of_birth')?.value) : ''"
+                        placeholder="dd/mm/yyyy" readonly>
+                    </ion-input>
+                    <ion-button fill="clear" slot="end" id="date-picker-trigger">
+                        <ion-icon name="calendar-outline" color="primary"></ion-icon>
+                    </ion-button>
+                    <ion-note slot="error"
+                        *ngIf="patientForm.get('date_of_birth')?.invalid && patientForm.get('date_of_birth')?.touched">
+                        Tanggal lahir wajib diisi
+                    </ion-note>
+                </ion-item>
+
+                <ion-popover trigger="date-picker-trigger" side="bottom" alignment="end">
+                    <ng-template>
+                        <ion-datetime presentation="date" [value]="patientForm.get('date_of_birth')?.value"
+                            [max]="maxDate" (ionChange)="onDateChange($event)" [showDefaultButtons]="true"
+                            doneText="Pilih" cancelText="Batal">
+                        </ion-datetime>
+                    </ng-template>
+                </ion-popover>
+
+                <ion-item>
+                    <ion-label position="stacked">Jenis Kelamin <span class="required">*</span></ion-label>
+                    <ion-select formControlName="gender" placeholder="Pilih jenis kelamin" interface="action-sheet">
+                        <ion-select-option value="male">Laki-laki</ion-select-option>
+                        <ion-select-option value="female">Perempuan</ion-select-option>
+                    </ion-select>
+                    <ion-note slot="error"
+                        *ngIf="patientForm.get('gender')?.invalid && patientForm.get('gender')?.touched">
+                        Jenis kelamin wajib dipilih
+                    </ion-note>
+                </ion-item>
+
+                <ion-item>
+                    <ion-label position="stacked">Nomor Telepon <span class="required">*</span></ion-label>
+                    <ion-input formControlName="phone" type="tel" placeholder="08xxxxxxxxxx"></ion-input>
+                    <ion-note slot="error"
+                        *ngIf="patientForm.get('phone')?.invalid && patientForm.get('phone')?.touched">
+                        Nomor telepon wajib diisi
+                    </ion-note>
+                </ion-item>
+
+                <ion-item>
+                    <ion-label position="stacked">Email</ion-label>
+                    <ion-input formControlName="email" type="email" placeholder="nama@email.com"></ion-input>
+                </ion-item>
+
+                <ion-item>
+                    <ion-label position="stacked">Alamat</ion-label>
+                    <ion-textarea formControlName="address" rows="3"
+                        placeholder="Masukkan alamat lengkap"></ion-textarea>
+                </ion-item>
+            </ion-list>
+        </div>
+
+        <!-- Medical Information Section -->
+        <div class="form-section">
+            <div class="section-header">
+                <ion-icon name="medical-outline" color="primary"></ion-icon>
+                <h2>Informasi Medis</h2>
+            </div>
+
+            <ion-list lines="full" class="form-list">
+                <ion-item>
+                    <ion-label position="stacked">Golongan Darah</ion-label>
+                    <ion-select formControlName="blood_type" placeholder="Pilih golongan darah"
+                        interface="action-sheet">
+                        <ion-select-option value="A">A</ion-select-option>
+                        <ion-select-option value="B">B</ion-select-option>
+                        <ion-select-option value="AB">AB</ion-select-option>
+                        <ion-select-option value="O">O</ion-select-option>
+                        <ion-select-option value="A+">A+</ion-select-option>
+                        <ion-select-option value="A-">A-</ion-select-option>
+                        <ion-select-option value="B+">B+</ion-select-option>
+                        <ion-select-option value="B-">B-</ion-select-option>
+                        <ion-select-option value="AB+">AB+</ion-select-option>
+                        <ion-select-option value="AB-">AB-</ion-select-option>
+                        <ion-select-option value="O+">O+</ion-select-option>
+                        <ion-select-option value="O-">O-</ion-select-option>
+                    </ion-select>
+                </ion-item>
+
+                <ion-item>
+                    <ion-label position="stacked">Alergi</ion-label>
+                    <ion-textarea formControlName="allergies" rows="2"
+                        placeholder="Contoh: Penisilin, Kacang"></ion-textarea>
+                </ion-item>
+            </ion-list>
+        </div>
+
+        <!-- Emergency Contact Section -->
+        <div class="form-section">
+            <div class="section-header">
+                <ion-icon name="call-outline" color="primary"></ion-icon>
+                <h2>Kontak Darurat</h2>
+            </div>
+
+            <ion-list lines="full" class="form-list">
+                <ion-item>
+                    <ion-label position="stacked">Nama Kontak Darurat</ion-label>
+                    <ion-input formControlName="emergency_contact_name" type="text"
+                        placeholder="Nama keluarga/kerabat"></ion-input>
+                </ion-item>
+
+                <ion-item>
+                    <ion-label position="stacked">Telepon Kontak Darurat</ion-label>
+                    <ion-input formControlName="emergency_contact_phone" type="tel"
+                        placeholder="08xxxxxxxxxx"></ion-input>
+                </ion-item>
+            </ion-list>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="form-actions">
+            <ion-button expand="block" type="submit" color="primary" [disabled]="!patientForm.valid || isSubmitting">
+                <ion-spinner *ngIf="isSubmitting" name="crescent"></ion-spinner>
+                <span *ngIf="!isSubmitting">{{ isEditMode ? 'Simpan Perubahan' : 'Tambah Pasien' }}</span>
+            </ion-button>
+            <ion-button expand="block" fill="outline" color="medium" (click)="cancel()" [disabled]="isSubmitting">
+                Batal
+            </ion-button>
+        </div>
+    </form>
+</ion-content>

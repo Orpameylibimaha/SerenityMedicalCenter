@@ -1,0 +1,135 @@
+<ion-content [fullscreen]="true" class="register-page">
+  <div class="register-container">
+    <!-- Logo Header -->
+    <div class="logo-section">
+      <img src="assets/logo.png" alt="Serenity Medical Center" class="logo" />
+      <h1 class="app-title">Serenity Medical Center</h1>
+      <p class="app-tagline">Join us for better healthcare</p>
+    </div>
+
+    <!-- Register Card -->
+    <ion-card class="register-card">
+      <ion-card-content>
+        <h2 class="card-title">Create Account</h2>
+        <p class="card-subtitle">Fill in your details to get started</p>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onRegister()">
+          <!-- Full Name -->
+          <ion-item lines="none" class="input-item">
+            <ion-icon name="person-outline" slot="start" color="primary"></ion-icon>
+            <ion-input type="text" placeholder="Full Name" formControlName="full_name" autocomplete="name"></ion-input>
+          </ion-item>
+          <div class="error-message"
+            *ngIf="registerForm.get('full_name')?.invalid && registerForm.get('full_name')?.touched">
+            <ion-text color="danger">
+              <small>Full name is required</small>
+            </ion-text>
+          </div>
+
+          <!-- Email -->
+          <ion-item lines="none" class="input-item">
+            <ion-icon name="mail-outline" slot="start" color="primary"></ion-icon>
+            <ion-input type="email" placeholder="Email Address" formControlName="email"
+              autocomplete="email"></ion-input>
+          </ion-item>
+          <div class="error-message" *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+            <ion-text color="danger">
+              <small *ngIf="registerForm.get('email')?.errors?.['required']">Email is required</small>
+              <small *ngIf="registerForm.get('email')?.errors?.['email']">Invalid email format</small>
+            </ion-text>
+          </div>
+
+          <!-- Phone -->
+          <ion-item lines="none" class="input-item">
+            <ion-icon name="call-outline" slot="start" color="primary"></ion-icon>
+            <ion-input type="tel" placeholder="Phone Number" formControlName="phone" autocomplete="tel"></ion-input>
+          </ion-item>
+          <div class="error-message" *ngIf="registerForm.get('phone')?.invalid && registerForm.get('phone')?.touched">
+            <ion-text color="danger">
+              <small>Phone number is required</small>
+            </ion-text>
+          </div>
+
+          <!-- Username -->
+          <ion-item lines="none" class="input-item">
+            <ion-icon name="at-outline" slot="start" color="primary"></ion-icon>
+            <ion-input type="text" placeholder="Username" formControlName="username"
+              autocomplete="username"></ion-input>
+          </ion-item>
+          <div class="error-message"
+            *ngIf="registerForm.get('username')?.invalid && registerForm.get('username')?.touched">
+            <ion-text color="danger">
+              <small *ngIf="registerForm.get('username')?.errors?.['required']">Username is required</small>
+              <small *ngIf="registerForm.get('username')?.errors?.['minlength']">Username must be at least 3
+                characters</small>
+            </ion-text>
+          </div>
+
+          <!-- Password -->
+          <ion-item lines="none" class="input-item">
+            <ion-icon name="lock-closed-outline" slot="start" color="primary"></ion-icon>
+            <ion-input [type]="showPassword ? 'text' : 'password'" placeholder="Password" formControlName="password"
+              autocomplete="new-password"></ion-input>
+            <ion-icon slot="end" [name]="showPassword ? 'eye-off-outline' : 'eye-outline'" (click)="togglePassword()"
+              class="password-toggle"></ion-icon>
+          </ion-item>
+          <div class="error-message"
+            *ngIf="registerForm.get('password')?.invalid && registerForm.get('password')?.touched">
+            <ion-text color="danger">
+              <small *ngIf="registerForm.get('password')?.errors?.['required']">Password is required</small>
+              <small *ngIf="registerForm.get('password')?.errors?.['minlength']">Password must be at least 6
+                characters</small>
+            </ion-text>
+          </div>
+
+          <!-- Confirm Password -->
+          <ion-item lines="none" class="input-item">
+            <ion-icon name="lock-closed-outline" slot="start" color="primary"></ion-icon>
+            <ion-input [type]="showConfirmPassword ? 'text' : 'password'" placeholder="Confirm Password"
+              formControlName="confirmPassword" autocomplete="new-password"></ion-input>
+            <ion-icon slot="end" [name]="showConfirmPassword ? 'eye-off-outline' : 'eye-outline'"
+              (click)="toggleConfirmPassword()" class="password-toggle"></ion-icon>
+          </ion-item>
+          <div class="error-message"
+            *ngIf="registerForm.get('confirmPassword')?.invalid && registerForm.get('confirmPassword')?.touched">
+            <ion-text color="danger">
+              <small>Passwords do not match</small>
+            </ion-text>
+          </div>
+
+          <!-- Error Message -->
+          <div class="error-banner" *ngIf="errorMessage">
+            <ion-text color="danger">
+              <p>{{ errorMessage }}</p>
+            </ion-text>
+          </div>
+
+          <!-- Terms & Conditions -->
+          <ion-item lines="none" class="checkbox-item">
+            <ion-checkbox slot="start" [(ngModel)]="acceptTerms" [ngModelOptions]="{standalone: true}"></ion-checkbox>
+            <ion-label class="terms-label">
+              I agree to the <a href="#" class="link">Terms & Conditions</a>
+            </ion-label>
+          </ion-item>
+
+          <!-- Register Button -->
+          <ion-button expand="block" type="submit" class="register-button"
+            [disabled]="registerForm.invalid || !acceptTerms || isLoading">
+            <ion-spinner name="crescent" *ngIf="isLoading"></ion-spinner>
+            <span *ngIf="!isLoading">Create Account</span>
+          </ion-button>
+        </form>
+
+        <!-- Login Link -->
+        <div class="login-section">
+          <p>Already have an account? <a routerLink="/login" class="login-link">Sign In</a></p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Footer -->
+    <div class="footer">
+      <p>&copy; 2026 Serenity Medical Center</p>
+    </div>
+  </div>
+</ion-content>

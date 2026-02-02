@@ -1,0 +1,138 @@
+.detail-container {
+    padding: 16px;
+
+    .info-card {
+        border-radius: 16px;
+        margin: 0 0 16px 0;
+
+        .room-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 20px;
+
+            .room-number {
+                display: flex;
+                align-items: center;
+                gap: 12px;
+
+                ion-icon {
+                    font-size: 32px;
+                    color: var(--ion-color-primary);
+                }
+
+                h2 {
+                    margin: 0;
+                    font-size: 28px;
+                    font-weight: 800;
+                    color: var(--serenity-text-primary);
+                }
+            }
+        }
+
+        .room-details {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+
+            .detail-row {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+
+                ion-icon {
+                    font-size: 24px;
+                    color: var(--ion-color-medium);
+                    padding: 8px;
+                    background: var(--ion-color-light);
+                    border-radius: 12px;
+                }
+
+                div {
+                    display: flex;
+                    flex-direction: column;
+
+                    .label {
+                        font-size: 12px;
+                        color: var(--serenity-text-secondary);
+                        margin-bottom: 2px;
+                    }
+
+                    .value {
+                        font-size: 16px;
+                        font-weight: 500;
+                        color: var(--serenity-text-primary);
+
+                        &.price {
+                            color: var(--ion-color-primary);
+                            font-weight: 700;
+                            font-size: 18px;
+                        }
+                    }
+                }
+
+                &.price-row {
+                    margin-top: 8px;
+                    padding-top: 16px;
+                    border-top: 1px dashed var(--ion-color-light);
+                }
+            }
+        }
+    }
+
+    .facilities-card,
+    .description-card,
+    .admission-card {
+        border-radius: 16px;
+        margin: 0 0 16px 0;
+
+        ion-card-title {
+            font-size: 18px;
+        }
+    }
+
+    .booking-section {
+        padding-bottom: 40px;
+
+        .booking-form-card {
+            margin: 0;
+            border-radius: 16px;
+            animation: slideDown 0.3s ease-out;
+
+            ion-card-title {
+                font-size: 18px;
+            }
+
+            .form-actions {
+                margin-top: 24px;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+
+                ion-button {
+                    margin: 0;
+                    border-radius: 12px;
+                }
+            }
+        }
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+}
+
+.loading-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 60vh;
+}

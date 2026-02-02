@@ -1,0 +1,97 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab3"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Katalog Obat</ion-title>
+  </ion-toolbar>
+
+  <!-- Search Bar -->
+  <ion-toolbar>
+    <ion-searchbar [(ngModel)]="searchTerm" (ionInput)="onSearch()" placeholder="Cari obat..." debounce="500">
+    </ion-searchbar>
+  </ion-toolbar>
+
+  <!-- Filter by Category -->
+  <ion-toolbar class="filter-toolbar" *ngIf="categories.length > 0">
+    <div class="filter-chips">
+      <ion-chip [outline]="selectedCategory !== ''" [color]="selectedCategory === '' ? 'primary' : 'medium'"
+        (click)="filterByCategory('')">
+        <ion-label>Semua</ion-label>
+      </ion-chip>
+      <ion-chip *ngFor="let category of categories" [outline]="selectedCategory !== category"
+        [color]="selectedCategory === category ? 'primary' : 'medium'" (click)="filterByCategory(category)">
+        <ion-label>{{category}}</ion-label>
+      </ion-chip>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Memuat katalog obat...</p>
+  </div>
+
+  <!-- Medications List -->
+  <div *ngIf="!loading" class="medications-container">
+    <!-- Empty State -->
+    <div *ngIf="filteredMedications.length === 0" class="empty-state">
+      <ion-icon name="flask-outline"></ion-icon>
+      <h3>Tidak ada obat ditemukan</h3>
+      <p>Coba ubah kata kunci atau filter</p>
+    </div>
+
+    <!-- Medication Cards -->
+    <ion-card *ngFor="let medication of filteredMedications" class="medication-card"
+      [class.out-of-stock]="medication.stock === 0" (click)="goToDetail(medication)" [button]="true">
+      <ion-card-content>
+        <div class="medication-header">
+          <div class="info">
+            <h3>{{medication.name}}</h3>
+            <p class="generic" *ngIf="medication.generic_name">({{medication.generic_name}})</p>
+          </div>
+          <ion-badge [color]="medication.stock > 0 ? (medication.stock < 50 ? 'warning' : 'success') : 'danger'">
+            {{medication.stock > 0 ? 'Stok: ' + medication.stock : 'Habis'}}
+          </ion-badge>
+        </div>
+
+        <div class="medication-details">
+          <div class="detail-item" *ngIf="medication.category">
+            <ion-icon name="pricetag-outline" color="primary"></ion-icon>
+            <span>{{medication.category}}</span>
+          </div>
+          <div class="detail-item" *ngIf="medication.dosage_form">
+            <ion-icon name="medical-outline"></ion-icon>
+            <span>{{medication.dosage_form}}</span>
+          </div>
+          <div class="detail-item" *ngIf="medication.strength">
+            <ion-icon name="fitness-outline"></ion-icon>
+            <span>{{medication.strength}}</span>
+          </div>
+          <div class="detail-item" *ngIf="medication.manufacturer">
+            <ion-icon name="business-outline"></ion-icon>
+            <span>{{medication.manufacturer}}</span>
+          </div>
+        </div>
+
+        <div class="medication-footer">
+          <div class="price">
+            <span class="label">Harga:</span>
+            <span class="amount">{{formatCurrency(medication.price)}}</span>
+          </div>
+        </div>
+
+        <p class="description" *ngIf="medication.description">{{medication.description}}</p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Floating Refresh Button -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="refresh()">
+      <ion-icon name="refresh-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

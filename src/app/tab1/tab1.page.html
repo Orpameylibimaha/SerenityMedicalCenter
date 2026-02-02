@@ -1,0 +1,207 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>
+      <ion-icon name="home" slot="start"></ion-icon>
+      Beranda
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="onLogout()">
+        <ion-icon slot="icon-only" name="log-out-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="home-content">
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content pullingIcon="chevron-down-circle-outline" refreshingSpinner="crescent">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <!-- Welcome Header -->
+  <div class="welcome-header">
+    <div class="user-info">
+      <ion-avatar class="user-avatar">
+        <ion-icon name="person-circle"></ion-icon>
+      </ion-avatar>
+      <div class="user-details">
+        <h2>Selamat datang kembali,</h2>
+        <h1>{{ currentUser?.full_name || 'Tamu' }}</h1>
+      </div>
+    </div>
+    <div class="current-date">
+      <ion-icon name="calendar-outline"></ion-icon>
+      <span>{{ currentDate | date: 'EEEE, dd MMM yyyy' }}</span>
+    </div>
+  </div>
+
+  <!-- Quick Access -->
+  <div class="section">
+    <div class="section-header">
+      <h3>
+        <ion-icon name="apps" color="primary"></ion-icon>
+        Akses Cepat
+      </h3>
+    </div>
+
+    <div class="quick-access-grid">
+      <div class="quick-access-item" (click)="navigateTo('book-appointment')">
+        <div class="icon-wrapper" style="background: var(--ion-color-primary);">
+          <ion-icon name="calendar-outline"></ion-icon>
+        </div>
+        <span>Buat Janji</span>
+      </div>
+
+      <div class="quick-access-item" (click)="navigateTo('medical-records')">
+        <div class="icon-wrapper" style="background: var(--ion-color-tertiary);">
+          <ion-icon name="document-text-outline"></ion-icon>
+        </div>
+        <span>Rekam Medis</span>
+      </div>
+
+      <div class="quick-access-item" (click)="navigateTo('prescriptions')">
+        <div class="icon-wrapper" style="background: var(--ion-color-secondary);">
+          <ion-icon name="medkit-outline"></ion-icon>
+        </div>
+        <span>Resep</span>
+      </div>
+
+      <div class="quick-access-item" (click)="navigateTo('doctors')">
+        <div class="icon-wrapper" style="background: var(--serenity-green-dark);">
+          <ion-icon name="people-outline"></ion-icon>
+        </div>
+        <span>Dokter</span>
+      </div>
+
+      <div class="quick-access-item" (click)="navigateTo('room-booking')">
+        <div class="icon-wrapper" style="background: var(--ion-color-warning);">
+          <ion-icon name="bed-outline"></ion-icon>
+        </div>
+        <span>Kamar</span>
+      </div>
+
+      <div class="quick-access-item emergency" (click)="navigateTo('emergency')">
+        <div class="icon-wrapper" style="background: var(--ion-color-danger);">
+          <ion-icon name="alert-circle-outline"></ion-icon>
+        </div>
+        <span>Darurat</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Statistics -->
+  <div class="stats-section">
+    <div class="stats-grid">
+      <div class="stat-card" (click)="navCtrl.navigateForward('/tabs/tab4')">
+        <div class="stat-icon" style="background: var(--ion-color-primary);">
+          <ion-icon name="calendar-outline"></ion-icon>
+        </div>
+        <div class="stat-content">
+          <h4>{{ stats.upcomingAppointments }}</h4>
+          <p>Janji Temu</p>
+        </div>
+      </div>
+
+      <div class="stat-card" (click)="navCtrl.navigateForward('/tabs/tab3/prescriptions')">
+        <div class="stat-icon" style="background: var(--ion-color-success);">
+          <ion-icon name="medical-outline"></ion-icon>
+        </div>
+        <div class="stat-content">
+          <h4>{{ stats.activePrescriptions }}</h4>
+          <p>Resep Aktif</p>
+        </div>
+      </div>
+
+      <div class="stat-card" (click)="navCtrl.navigateForward('/tabs/tab3/rooms')">
+        <div class="stat-icon" style="background: var(--ion-color-warning);">
+          <ion-icon name="bed-outline"></ion-icon>
+        </div>
+        <div class="stat-content">
+          <h4>{{ stats.activeAdmissions }}</h4>
+          <p>Rawat Inap</p>
+        </div>
+      </div>
+
+      <div class="stat-card" (click)="navCtrl.navigateForward('/tabs/tab3/medications')">
+        <div class="stat-icon" style="background: var(--ion-color-tertiary);">
+          <ion-icon name="medkit-outline"></ion-icon>
+        </div>
+        <div class="stat-content">
+          <h4>{{ stats.recentMedications }}</h4>
+          <p>Pembelian Obat</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upcoming Appointments -->
+  <div class="section">
+    <div class="section-header">
+      <h3>
+        <ion-icon name="calendar" color="primary"></ion-icon>
+        Janji Temu Mendatang
+      </h3>
+      <a (click)="navCtrl.navigateForward('/tabs/tab4')" class="view-all">Lihat Semua</a>
+    </div>
+
+    <div *ngIf="isLoadingAppointments" class="loading-container">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+    </div>
+
+    <div *ngIf="!isLoadingAppointments && upcomingAppointments.length === 0" class="empty-state">
+      <ion-icon name="calendar-outline" color="medium"></ion-icon>
+      <p>Tidak ada janji temu mendatang</p>
+      <ion-button size="small" fill="outline" color="primary" (click)="navigateTo('book-appointment')">Buat
+        Janji</ion-button>
+    </div>
+
+    <ion-card *ngFor="let appointment of upcomingAppointments" class="appointment-card">
+      <ion-card-content>
+        <div class="appointment-header">
+          <div class="appointment-date">
+            <ion-icon name="calendar" color="primary"></ion-icon>
+            <span>{{ appointment.appointment_date | date: 'dd MMM yyyy' }}</span>
+          </div>
+          <ion-badge [color]="getStatusColor(appointment.status)">
+            {{ getStatusText(appointment.status) }}
+          </ion-badge>
+        </div>
+        <div class="appointment-details">
+          <div class="doctor-info">
+            <ion-icon name="medical" color="primary"></ion-icon>
+            <div>
+              <h4>{{ appointment.doctor_name }}</h4>
+              <p class="specialization">{{ appointment.specialization_name || appointment.doctor_specialization }}</p>
+            </div>
+          </div>
+          <div class="appointment-time">
+            <ion-icon name="time-outline"></ion-icon>
+            <span>{{ appointment.time_slot || appointment.appointment_time }}</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Notifications -->
+  <div class="section">
+    <div class="section-header">
+      <h3>
+        <ion-icon name="notifications" color="primary"></ion-icon>
+        Notifikasi
+      </h3>
+    </div>
+
+    <ion-list class="notification-list" lines="none">
+      <ion-item *ngFor="let notification of notifications" class="notification-item">
+        <ion-icon [name]="notification.icon" [color]="notification.color" slot="start">
+        </ion-icon>
+        <ion-label>
+          <h4>{{ notification.title }}</h4>
+          <p>{{ notification.message }}</p>
+          <p class="timestamp">{{ notification.timestamp }}</p>
+        </ion-label>
+      </ion-item>
+    </ion-list>
+  </div>
+</ion-content>

@@ -1,0 +1,188 @@
+.filter-toolbar {
+    --background: white;
+    --border-style: solid;
+    --border-width: 0 0 1px 0;
+    --border-color: #e0e0e0;
+}
+
+.filter-chips {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px;
+    overflow-x: auto;
+
+    ion-chip {
+        flex-shrink: 0;
+        margin: 0;
+    }
+}
+
+.patient-select-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 70vh;
+    padding: 24px;
+
+    .select-prompt {
+        text-align: center;
+
+        ion-icon {
+            font-size: 80px;
+            color: var(--ion-color-medium);
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0 0 8px 0;
+        }
+
+        p {
+            color: var(--serenity-text-secondary);
+            margin: 0 0 24px 0;
+        }
+    }
+}
+
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 60vh;
+
+    p {
+        margin-top: 16px;
+        color: var(--serenity-text-secondary);
+    }
+}
+
+.prescriptions-container {
+    padding: 8px;
+
+    .patient-card {
+        margin: 8px;
+        background: linear-gradient(135deg, rgba(var(--ion-color-primary-rgb), 0.1) 0%, rgba(var(--ion-color-primary-rgb), 0.05) 100%);
+
+        .patient-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+
+            ion-icon {
+                font-size: 40px;
+            }
+
+            div {
+                flex: 1;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+
+                strong {
+                    font-size: 15px;
+                }
+            }
+        }
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 80px 24px;
+
+        ion-icon {
+            font-size: 80px;
+            color: var(--ion-color-medium);
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin: 0 0 8px 0;
+        }
+
+        p {
+            font-size: 14px;
+            color: var(--serenity-text-secondary);
+            margin: 0;
+        }
+    }
+
+    .prescription-card {
+        margin: 8px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+        .prescription-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+
+            .info {
+                h3 {
+                    font-size: 17px;
+                    font-weight: 700;
+                    color: var(--serenity-text-primary);
+                    margin: 0 0 4px 0;
+                }
+
+                .date {
+                    font-size: 13px;
+                    color: var(--serenity-text-secondary);
+                    margin: 0;
+                }
+            }
+        }
+
+        .prescription-details {
+            .detail-item {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                margin-bottom: 8px;
+                font-size: 14px;
+                color: var(--serenity-text-secondary);
+
+                ion-icon {
+                    font-size: 16px;
+                }
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+            }
+        }
+
+        .notes {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--ion-color-light);
+            font-size: 13px;
+            color: var(--serenity-text-secondary);
+            font-style: italic;
+
+            ion-icon {
+                font-size: 16px;
+                margin-top: 2px;
+                flex-shrink: 0;
+            }
+        }
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    .filter-toolbar {
+        --background: var(--ion-background-color);
+    }
+
+    .prescriptions-container .prescription-card {
+        background: var(--ion-item-background);
+    }
+}

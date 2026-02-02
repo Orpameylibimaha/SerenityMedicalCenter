@@ -1,0 +1,146 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab3/rooms"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detail Kamar</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div *ngIf="loading" class="loading-container">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+  </div>
+
+  <div *ngIf="!loading && room" class="detail-container">
+    <!-- Room Info Card -->
+    <ion-card class="info-card">
+      <ion-card-content>
+        <div class="room-header">
+          <div class="room-number">
+            <ion-icon name="bed-outline"></ion-icon>
+            <h2>{{room.room_number}}</h2>
+          </div>
+          <ion-badge
+            [color]="room.status === 'available' ? 'success' : room.status === 'occupied' ? 'danger' : 'warning'">
+            {{getStatusLabel(room.status)}}
+          </ion-badge>
+        </div>
+
+        <div class="room-details">
+          <div class="detail-row">
+            <ion-icon name="pricetag-outline"></ion-icon>
+            <div>
+              <span class="label">Kategori</span>
+              <span class="value">{{room.category_name}}</span>
+            </div>
+          </div>
+          <div class="detail-row">
+            <ion-icon name="business-outline"></ion-icon>
+            <div>
+              <span class="label">Lantai</span>
+              <span class="value">Lantai {{room.floor}}</span>
+            </div>
+          </div>
+          <div class="detail-row">
+            <ion-icon name="people-outline"></ion-icon>
+            <div>
+              <span class="label">Kapasitas</span>
+              <span class="value">{{room.capacity}} Orang</span>
+            </div>
+          </div>
+          <div class="detail-row price-row">
+            <ion-icon name="cash-outline"></ion-icon>
+            <div>
+              <span class="label">Harga Per Hari</span>
+              <span class="value price">{{formatCurrency(room.price_per_day)}}</span>
+            </div>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Facilities Card -->
+    <ion-card class="facilities-card" *ngIf="room.facilities || room.category_facilities">
+      <ion-card-header>
+        <ion-card-title>Fasilitas</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>{{room.facilities || room.category_facilities}}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Category Description -->
+    <ion-card class="description-card" *ngIf="room.category_description">
+      <ion-card-header>
+        <ion-card-title>Deskripsi</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p>{{room.category_description}}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Current Admission (if occupied) -->
+    <ion-card class="admission-card" *ngIf="room.status === 'occupied' && room.current_admission">
+      <ion-card-header>
+        <ion-card-title>Pasien Saat Ini</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="admission-info">
+          <p><strong>Nama:</strong> {{room.current_admission.patient_name || 'N/A'}}</p>
+          <p><strong>Tanggal Masuk:</strong> {{formatDate(room.current_admission.admission_date)}}</p>
+          <p *ngIf="room.current_admission.reason"><strong>Alasan:</strong> {{room.current_admission.reason}}</p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Booking Section -->
+    <div class="booking-section" *ngIf="room.status === 'available'">
+
+      <!-- Toggle Button -->
+      <ion-button *ngIf="!showBookingForm" expand="block" size="large" (click)="toggleBookingForm()">
+        <ion-icon name="calendar-outline" slot="start"></ion-icon>
+        Booking Kamar Ini
+      </ion-button>
+
+      <!-- Booking Form -->
+      <ion-card class="booking-form-card" *ngIf="showBookingForm">
+        <ion-card-header>
+          <ion-card-title>Form Booking Kamar</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <ion-item>
+            <ion-label position="stacked">ID Pasien *</ion-label>
+            <ion-input type="number" [(ngModel)]="patientId" placeholder="Masukkan ID Pasien"></ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Tanggal Masuk *</ion-label>
+            <ion-datetime [(ngModel)]="admissionDate" presentation="date" [min]="minDate"></ion-datetime>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Alasan (Opsional)</ion-label>
+            <ion-textarea [(ngModel)]="reason" rows="3" placeholder="Contoh: Operasi Usus Buntu"></ion-textarea>
+          </ion-item>
+
+          <div class="form-actions">
+            <ion-button expand="block" (click)="submitBooking()" [disabled]="submitting">
+              Konfirmasi Booking
+            </ion-button>
+            <ion-button expand="block" fill="outline" color="medium" (click)="toggleBookingForm()">
+              Batal
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <div class="action-section" *ngIf="room.status === 'occupied'">
+      <ion-button expand="block" size="large" color="medium" disabled>
+        <ion-icon name="close-circle-outline" slot="start"></ion-icon>
+        Kamar Sudah Terisi
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

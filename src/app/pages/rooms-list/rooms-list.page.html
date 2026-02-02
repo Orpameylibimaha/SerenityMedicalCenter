@@ -1,0 +1,107 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab3"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Kamar Rawat Inap</ion-title>
+  </ion-toolbar>
+
+  <!-- Filter Chips -->
+  <ion-toolbar class="filter-toolbar">
+    <div class="filter-chips">
+      <ion-chip [outline]="selectedCategory !== null" [color]="selectedCategory === null ? 'primary' : 'medium'"
+        (click)="filterByCategory(null)">
+        <ion-label>Semua</ion-label>
+      </ion-chip>
+      <ion-chip *ngFor="let category of categories" [outline]="selectedCategory !== category.id"
+        [color]="selectedCategory === category.id ? 'primary' : 'medium'" (click)="filterByCategory(category.id)">
+        <ion-label>{{category.name}}</ion-label>
+      </ion-chip>
+    </div>
+  </ion-toolbar>
+
+  <!-- Quick Stats -->
+  <ion-toolbar class="stats-toolbar">
+    <div class="stats-container">
+      <div class="stat-item">
+        <ion-icon name="bed-outline" color="primary"></ion-icon>
+        <div>
+          <strong>{{getTotalRooms()}}</strong>
+          <span>Total</span>
+        </div>
+      </div>
+      <div class="stat-item">
+        <ion-icon name="checkmark-circle-outline" color="success"></ion-icon>
+        <div>
+          <strong>{{getAvailableRooms()}}</strong>
+          <span>Tersedia</span>
+        </div>
+      </div>
+      <div class="stat-item">
+        <ion-icon name="close-circle-outline" color="danger"></ion-icon>
+        <div>
+          <strong>{{getOccupiedRooms()}}</strong>
+          <span>Terisi</span>
+        </div>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Memuat data kamar...</p>
+  </div>
+
+  <!-- Rooms List -->
+  <div *ngIf="!loading" class="rooms-container">
+    <!-- Empty State -->
+    <div *ngIf="filteredRooms.length === 0" class="empty-state">
+      <ion-icon name="business-outline"></ion-icon>
+      <h3>Tidak ada kamar ditemukan</h3>
+      <p>Coba ubah filter kategori</p>
+    </div>
+
+    <!-- Room Cards -->
+    <ion-card *ngFor="let room of filteredRooms" class="room-card" [class.available]="room.status === 'available'"
+      [class.occupied]="room.status === 'occupied'" (click)="viewRoomDetail(room.id)" button>
+      <ion-card-content>
+        <div class="room-header">
+          <div class="room-number">
+            <ion-icon name="bed-outline"></ion-icon>
+            <h3>{{room.room_number}}</h3>
+          </div>
+          <ion-badge
+            [color]="room.status === 'available' ? 'success' : room.status === 'occupied' ? 'danger' : 'warning'">
+            {{getStatusLabel(room.status)}}
+          </ion-badge>
+        </div>
+
+        <div class="room-info">
+          <p class="category">{{room.category_name}}</p>
+          <p class="floor">Lantai {{room.floor}} • Kapasitas {{room.capacity}} orang</p>
+          <p class="facilities" *ngIf="room.facilities">
+            <ion-icon name="star-outline"></ion-icon>
+            {{room.facilities}}
+          </p>
+        </div>
+
+        <div class="room-footer">
+          <div class="price">
+            <span class="label">Per Hari:</span>
+            <span class="amount">{{formatCurrency(room.price_per_day)}}</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Floating Refresh Button -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="refresh()">
+      <ion-icon name="refresh-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

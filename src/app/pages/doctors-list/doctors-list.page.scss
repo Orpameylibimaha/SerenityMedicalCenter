@@ -1,0 +1,215 @@
+.filter-toolbar {
+    --background: white;
+    --border-style: solid;
+    --border-width: 0 0 1px 0;
+    --border-color: #e0e0e0;
+}
+
+.filter-chips {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    ion-chip {
+        flex-shrink: 0;
+        margin: 0;
+        font-size: 14px;
+    }
+}
+
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 60vh;
+
+    ion-spinner {
+        margin-bottom: 16px;
+    }
+
+    p {
+        color: var(--serenity-text-secondary);
+        font-size: 15px;
+    }
+}
+
+.doctors-container {
+    padding: 8px;
+
+    .empty-state {
+        text-align: center;
+        padding: 80px 24px;
+
+        ion-icon {
+            font-size: 80px;
+            color: var(--ion-color-medium);
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--serenity-text-primary);
+            margin: 0 0 8px 0;
+        }
+
+        p {
+            font-size: 14px;
+            color: var(--serenity-text-secondary);
+            margin: 0;
+        }
+    }
+
+    .doctor-card {
+        margin: 8px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+
+        ion-card-content {
+            padding: 16px;
+        }
+
+        .doctor-header {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 12px;
+
+            .doctor-photo {
+                width: 56px;
+                height: 56px;
+                border-radius: 50%;
+                overflow: hidden;
+                background: var(--ion-color-light);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-shrink: 0;
+
+                ion-icon {
+                    font-size: 56px;
+                    color: var(--ion-color-medium);
+                }
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                }
+            }
+
+            .doctor-info {
+                flex: 1;
+
+                h3 {
+                    font-size: 16px;
+                    font-weight: 700;
+                    color: var(--serenity-text-primary);
+                    margin: 0 0 6px 0;
+                }
+
+                p {
+                    font-size: 13px;
+                    color: var(--serenity-text-secondary);
+                    margin: 0 0 4px 0;
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+
+                    ion-icon {
+                        font-size: 14px;
+                    }
+
+                    &.specialization {
+                        color: var(--ion-color-primary);
+                        font-weight: 500;
+                    }
+                }
+            }
+
+            .status-badge {
+                flex-shrink: 0;
+            }
+        }
+
+        .doctor-details {
+            border-top: 1px solid var(--ion-color-light);
+            padding-top: 12px;
+            margin-bottom: 12px;
+
+            .detail-item {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+                margin-bottom: 8px;
+                font-size: 13px;
+                color: var(--serenity-text-secondary);
+
+                ion-icon {
+                    font-size: 16px;
+                    color: var(--ion-color-primary);
+                }
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+            }
+        }
+
+        .doctor-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--ion-color-light);
+            padding-top: 12px;
+
+            .rating {
+                display: flex;
+                align-items: center;
+                gap: 4px;
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--serenity-text-primary);
+
+                ion-icon {
+                    font-size: 16px;
+                }
+            }
+
+            .fee {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-end;
+
+                .label {
+                    font-size: 11px;
+                    color: var(--serenity-text-secondary);
+                    margin-bottom: 2px;
+                }
+
+                .amount {
+                    font-size: 15px;
+                    font-weight: 700;
+                    color: var(--ion-color-primary);
+                }
+            }
+        }
+    }
+}
+
+// Dark Mode
+@media (prefers-color-scheme: dark) {
+    .filter-toolbar {
+        --background: var(--ion-background-color);
+    }
+
+    .doctors-container .doctor-card {
+        background: var(--ion-item-background);
+    }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "SentralMedicalCenter",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

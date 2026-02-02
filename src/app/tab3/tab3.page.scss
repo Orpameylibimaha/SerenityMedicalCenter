@@ -1,0 +1,183 @@
+.services-content {
+    --background: var(--ion-color-light);
+
+    .services-container {
+        padding: 16px;
+
+        .page-header {
+            text-align: center;
+            margin: 24px 0 32px 0;
+
+            h2 {
+                font-size: 28px;
+                font-weight: 700;
+                color: var(--serenity-text-primary);
+                margin: 0 0 8px 0;
+            }
+
+            p {
+                font-size: 15px;
+                color: var(--serenity-text-secondary);
+                margin: 0;
+            }
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+
+            .service-card {
+                margin: 0;
+                background: white;
+                border-radius: 16px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+                transition: transform 0.2s, box-shadow 0.2s;
+                cursor: pointer;
+
+                &:active {
+                    transform: scale(0.98);
+                    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+                }
+
+                ion-card-content {
+                    padding: 20px;
+                    text-align: center;
+                    position: relative;
+
+                    .service-icon {
+                        width: 64px;
+                        height: 64px;
+                        margin: 0 auto 16px auto;
+                        border-radius: 16px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+
+                        ion-icon {
+                            font-size: 32px;
+                            color: white;
+                        }
+
+                        &.doctors {
+                            background: linear-gradient(135deg, var(--ion-color-primary) 0%, #2d8a5f 100%);
+                        }
+
+                        &.rooms {
+                            background: linear-gradient(135deg, #5a9fd4 0%, #4a7fa4 100%);
+                        }
+
+                        &.prescriptions {
+                            background: linear-gradient(135deg, #9b6bcc 0%, #7b54a6 100%);
+                        }
+
+                        &.medications {
+                            background: linear-gradient(135deg, #f39c12 0%, #d68910 100%);
+                        }
+                    }
+
+                    h3 {
+                        font-size: 17px;
+                        font-weight: 700;
+                        color: var(--serenity-text-primary);
+                        margin: 0 0 4px 0;
+                    }
+
+                    p {
+                        font-size: 13px;
+                        color: var(--serenity-text-secondary);
+                        margin: 0;
+                        line-height: 1.4;
+                    }
+
+                    .service-badge {
+                        position: absolute;
+                        top: 16px;
+                        right: 16px;
+                        width: 24px;
+                        height: 24px;
+                        border-radius: 50%;
+                        background: rgba(var(--ion-color-primary-rgb), 0.1);
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+
+                        ion-icon {
+                            font-size: 16px;
+                            color: var(--ion-color-primary);
+                        }
+                    }
+                }
+
+                &:hover ion-card-content .service-badge {
+                    background: rgba(var(--ion-color-primary-rgb), 0.2);
+                }
+            }
+        }
+
+        .quick-info {
+            .info-card {
+                background: white;
+                border-radius: 16px;
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+                margin: 0;
+
+                ion-card-header {
+                    padding-bottom: 8px;
+                }
+
+                ion-card-title {
+                    font-size: 18px;
+                    font-weight: 700;
+                    color: var(--serenity-text-primary);
+                }
+
+                ion-item {
+                    --padding-start: 0;
+                    --inner-padding-end: 0;
+
+                    h3 {
+                        font-size: 15px;
+                        font-weight: 600;
+                        color: var(--serenity-text-primary);
+                        margin: 0 0 4px 0;
+                    }
+
+                    p {
+                        font-size: 14px;
+                        color: var(--serenity-text-secondary);
+                        margin: 0;
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Tablet & Desktop
+@media (min-width: 768px) {
+    .services-content .services-container {
+        max-width: 800px;
+        margin: 0 auto;
+
+        .services-grid {
+            grid-template-columns: repeat(4, 1fr);
+        }
+    }
+}
+
+// Dark Mode
+@media (prefers-color-scheme: dark) {
+    .services-content {
+        --background: var(--ion-background-color);
+
+        .services-container {
+
+            .service-card,
+            .info-card {
+                background: var(--ion-item-background);
+            }
+        }
+    }
+}

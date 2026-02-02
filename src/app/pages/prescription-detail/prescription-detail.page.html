@@ -1,0 +1,111 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab3/prescriptions"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detail Resep</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div *ngIf="loading" class="loading-container">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+  </div>
+
+  <div *ngIf="!loading && prescription" class="detail-container">
+    <!-- Prescription Info -->
+    <ion-card class="info-card">
+      <ion-card-content>
+        <div class="header">
+          <h2>Resep #{{prescription.id}}</h2>
+          <ion-badge
+            [color]="prescription.status === 'dispensed' ? 'success' : prescription.status === 'pending' ? 'warning' : 'medium'">
+            {{getStatusLabel(prescription.status)}}
+          </ion-badge>
+        </div>
+
+        <div class="details">
+          <div class="detail-row">
+            <ion-icon name="calendar-outline"></ion-icon>
+            <div>
+              <span class="label">Tanggal Resep</span>
+              <span class="value">{{formatDate(prescription.prescription_date)}}</span>
+            </div>
+          </div>
+          <div class="detail-row">
+            <ion-icon name="person-outline"></ion-icon>
+            <div>
+              <span class="label">Dokter</span>
+              <span class="value">{{prescription.doctor_name}}</span>
+            </div>
+          </div>
+          <div class="detail-row" *ngIf="prescription.specialization_name">
+            <ion-icon name="briefcase-outline"></ion-icon>
+            <div>
+              <span class="label">Spesialisasi</span>
+              <span class="value">{{prescription.specialization_name}}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="notes" *ngIf="prescription.notes">
+          <strong>Catatan:</strong>
+          <p>{{prescription.notes}}</p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Medication Items -->
+    <ion-card class="items-card" *ngIf="prescription.items && prescription.items.length > 0">
+      <ion-card-header>
+        <ion-card-title>Daftar Obat ({{prescription.items.length}})</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div *ngFor="let item of prescription.items; let i = index" class="medication-item">
+          <div class="item-header">
+            <div class="item-number">{{i + 1}}</div>
+            <div class="item-info">
+              <h4>{{item.medicine_name}}</h4>
+              <p class="generic" *ngIf="item.generic_name">({{item.generic_name}})</p>
+            </div>
+          </div>
+
+          <div class="item-details">
+            <div class="detail-item" *ngIf="item.dosage">
+              <ion-icon name="medical-outline"></ion-icon>
+              <span><strong>Dosis:</strong> {{item.dosage}}</span>
+            </div>
+            <div class="detail-item" *ngIf="item.frequency">
+              <ion-icon name="time-outline"></ion-icon>
+              <span><strong>Frekuensi:</strong> {{item.frequency}}</span>
+            </div>
+            <div class="detail-item" *ngIf="item.duration">
+              <ion-icon name="calendar-outline"></ion-icon>
+              <span><strong>Durasi:</strong> {{item.duration}}</span>
+            </div>
+            <div class="detail-item">
+              <ion-icon name="apps-outline"></ion-icon>
+              <span><strong>Jumlah:</strong> {{item.quantity}} {{item.dosage_form || 'unit'}}</span>
+            </div>
+          </div>
+
+          <div class="instructions" *ngIf="item.instructions">
+            <ion-icon name="information-circle-outline"></ion-icon>
+            <p>{{item.instructions}}</p>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
+
+<ion-footer *ngIf="!loading && prescription && prescription.status === 'pending'">
+  <ion-toolbar>
+    <div class="ion-padding">
+      <ion-button expand="block" (click)="dispensePrescription()" [disabled]="dispensing">
+        <ion-icon name="checkmark-circle-outline" slot="start"></ion-icon>
+        Tebus Resep
+      </ion-button>
+    </div>
+  </ion-toolbar>
+</ion-footer>

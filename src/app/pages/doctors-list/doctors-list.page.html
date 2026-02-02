@@ -1,0 +1,104 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab3"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Dokter</ion-title>
+  </ion-toolbar>
+
+  <!-- Search Bar -->
+  <ion-toolbar>
+    <ion-searchbar [(ngModel)]="searchTerm" (ionInput)="onSearch()" placeholder="Cari dokter..." debounce="500">
+    </ion-searchbar>
+  </ion-toolbar>
+
+  <!-- Filter Chips -->
+  <ion-toolbar class="filter-toolbar">
+    <div class="filter-chips">
+      <ion-chip [outline]="selectedSpecialization !== null"
+        [color]="selectedSpecialization === null ? 'primary' : 'medium'" (click)="filterBySpecialization(null)">
+        <ion-label>Semua</ion-label>
+      </ion-chip>
+      <ion-chip *ngFor="let spec of specializations" [outline]="selectedSpecialization !== spec.id"
+        [color]="selectedSpecialization === spec.id ? 'primary' : 'medium'" (click)="filterBySpecialization(spec.id)">
+        <ion-label>{{spec.name}}</ion-label>
+      </ion-chip>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Memuat data dokter...</p>
+  </div>
+
+  <!-- Doctors List -->
+  <div *ngIf="!loading" class="doctors-container">
+    <!-- Empty State -->
+    <div *ngIf="filteredDoctors.length === 0" class="empty-state">
+      <ion-icon name="medical-outline"></ion-icon>
+      <h3>Tidak ada dokter ditemukan</h3>
+      <p>Coba ubah kata kunci pencarian atau filter</p>
+    </div>
+
+    <!-- Doctor Cards -->
+    <ion-card *ngFor="let doctor of filteredDoctors" class="doctor-card" (click)="viewDoctorDetail(doctor.id)" button>
+      <ion-card-content>
+        <div class="doctor-header">
+          <div class="doctor-photo">
+            <ion-icon *ngIf="!doctor.photo" name="person-circle-outline"></ion-icon>
+            <img *ngIf="doctor.photo" [src]="doctor.photo" alt="{{doctor.full_name}}">
+          </div>
+          <div class="doctor-info">
+            <h3>{{doctor.full_name}}</h3>
+            <p class="specialization">
+              <ion-icon name="medkit-outline"></ion-icon>
+              {{doctor.specialization_name}}
+            </p>
+            <p class="experience">
+              <ion-icon name="time-outline"></ion-icon>
+              {{doctor.experience_years}} tahun pengalaman
+            </p>
+          </div>
+          <div class="status-badge">
+            <ion-badge
+              [color]="doctor.status === 'available' ? 'success' : doctor.status === 'busy' ? 'warning' : 'medium'">
+              {{getStatusLabel(doctor.status)}}
+            </ion-badge>
+          </div>
+        </div>
+
+        <div class="doctor-details">
+          <div class="detail-item" *ngIf="doctor.qualification">
+            <ion-icon name="school-outline"></ion-icon>
+            <span>{{doctor.qualification}}</span>
+          </div>
+          <div class="detail-item" *ngIf="doctor.phone">
+            <ion-icon name="call-outline"></ion-icon>
+            <span>{{doctor.phone}}</span>
+          </div>
+        </div>
+
+        <div class="doctor-footer">
+          <div class="rating" *ngIf="doctor.rating">
+            <ion-icon name="star" color="warning"></ion-icon>
+            <span>{{doctor.rating}}</span>
+          </div>
+          <div class="fee">
+            <span class="label">Biaya Konsultasi:</span>
+            <span class="amount">{{formatCurrency(doctor.consultation_fee)}}</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Floating Refresh Button -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="refresh()">
+      <ion-icon name="refresh-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

@@ -1,0 +1,112 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab3"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Resep Saya</ion-title>
+  </ion-toolbar>
+
+  <!-- Filter by Status -->
+  <ion-toolbar class="filter-toolbar">
+    <div class="filter-chips">
+      <ion-chip [outline]="selectedStatus !== ''" [color]="selectedStatus === '' ? 'primary' : 'medium'"
+        (click)="filterByStatus('')">
+        <ion-label>Semua</ion-label>
+      </ion-chip>
+      <ion-chip [outline]="selectedStatus !== 'pending'" [color]="selectedStatus === 'pending' ? 'warning' : 'medium'"
+        (click)="filterByStatus('pending')">
+        <ion-label>Pending</ion-label>
+      </ion-chip>
+      <ion-chip [outline]="selectedStatus !== 'dispensed'"
+        [color]="selectedStatus === 'dispensed' ? 'success' : 'medium'" (click)="filterByStatus('dispensed')">
+        <ion-label>Selesai</ion-label>
+      </ion-chip>
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <!-- Need Patient Selection -->
+  <div *ngIf="!selectedPatientId" class="patient-select-container">
+    <ion-card>
+      <ion-card-content>
+        <div class="select-prompt">
+          <ion-icon name="person-outline"></ion-icon>
+          <h3>Pilih Pasien</h3>
+          <p>Pilih ID pasien untuk melihat resep</p>
+          <ion-button expand="block" (click)="showPatientSelector()">
+            Pilih Pasien
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="selectedPatientId && loading" class="loading-container">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Memuat resep...</p>
+  </div>
+
+  <!-- Prescriptions List -->
+  <div *ngIf="selectedPatientId && !loading" class="prescriptions-container">
+    <!-- Patient Info -->
+    <ion-card class="patient-card" *ngIf="selectedPatientId">
+      <ion-card-content>
+        <div class="patient-info">
+          <ion-icon name="person-circle-outline" color="primary"></ion-icon>
+          <div>
+            <strong>ID Pasien: {{selectedPatientId}}</strong>
+            <ion-button size="small" fill="clear" (click)="showPatientSelector()">
+              Ganti
+            </ion-button>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Empty State -->
+    <div *ngIf="prescriptions.length === 0" class="empty-state">
+      <ion-icon name="document-text-outline"></ion-icon>
+      <h3>Tidak ada resep</h3>
+      <p>Belum ada resep untuk pasien ini</p>
+    </div>
+
+    <!-- Prescription Cards -->
+    <ion-card *ngFor="let prescription of prescriptions" class="prescription-card"
+      (click)="viewPrescriptionDetail(prescription.id)" button>
+      <ion-card-content>
+        <div class="prescription-header">
+          <div class="info">
+            <h3>Resep #{{prescription.id}}</h3>
+            <p class="date">{{formatDate(prescription.prescription_date)}}</p>
+          </div>
+          <ion-badge
+            [color]="prescription.status === 'dispensed' ? 'success' : prescription.status === 'pending' ? 'warning' : 'medium'">
+            {{getStatusLabel(prescription.status)}}
+          </ion-badge>
+        </div>
+
+        <div class="prescription-details">
+          <div class="detail-item">
+            <ion-icon name="medkit-outline" color="primary"></ion-icon>
+            <span>{{prescription.doctor_name}}</span>
+          </div>
+          <div class="detail-item" *ngIf="prescription.specialization_name">
+            <ion-icon name="briefcase-outline"></ion-icon>
+            <span>{{prescription.specialization_name}}</span>
+          </div>
+          <div class="detail-item" *ngIf="prescription.item_count">
+            <ion-icon name="medical-outline"></ion-icon>
+            <span>{{prescription.item_count}} Obat</span>
+          </div>
+        </div>
+
+        <p class="notes" *ngIf="prescription.notes">
+          <ion-icon name="information-circle-outline"></ion-icon>
+          {{prescription.notes}}
+        </p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

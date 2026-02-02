@@ -1,0 +1,222 @@
+.filter-toolbar,
+.stats-toolbar {
+    --background: white;
+    --border-style: solid;
+    --border-width: 0 0 1px 0;
+    --border-color: #e0e0e0;
+}
+
+.filter-chips {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    ion-chip {
+        flex-shrink: 0;
+        margin: 0;
+        font-size: 14px;
+    }
+}
+
+.stats-toolbar {
+    --min-height: 60px;
+}
+
+.stats-container {
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 16px;
+
+    .stat-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        ion-icon {
+            font-size: 28px;
+        }
+
+        div {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+
+            strong {
+                font-size: 18px;
+                font-weight: 700;
+                color: var(--serenity-text-primary);
+                line-height: 1;
+            }
+
+            span {
+                font-size: 11px;
+                color: var(--serenity-text-secondary);
+                margin-top: 2px;
+            }
+        }
+    }
+}
+
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 60vh;
+
+    ion-spinner {
+        margin-bottom: 16px;
+    }
+
+    p {
+        color: var(--serenity-text-secondary);
+        font-size: 15px;
+    }
+}
+
+.rooms-container {
+    padding: 8px;
+
+    .empty-state {
+        text-align: center;
+        padding: 80px 24px;
+
+        ion-icon {
+            font-size: 80px;
+            color: var(--ion-color-medium);
+            margin-bottom: 16px;
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--serenity-text-primary);
+            margin: 0 0 8px 0;
+        }
+
+        p {
+            font-size: 14px;
+            color: var(--serenity-text-secondary);
+            margin: 0;
+        }
+    }
+
+    .room-card {
+        margin: 8px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        border-left: 4px solid var(--ion-color-medium);
+
+        &.available {
+            border-left-color: var(--ion-color-success);
+        }
+
+        &.occupied {
+            border-left-color: var(--ion-color-danger);
+        }
+
+        ion-card-content {
+            padding: 16px;
+        }
+
+        .room-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+
+            .room-number {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+
+                ion-icon {
+                    font-size: 24px;
+                    color: var(--ion-color-primary);
+                }
+
+                h3 {
+                    font-size: 20px;
+                    font-weight: 700;
+                    color: var(--serenity-text-primary);
+                    margin: 0;
+                }
+            }
+        }
+
+        .room-info {
+            margin-bottom: 12px;
+
+            p {
+                margin: 0 0 6px 0;
+                font-size: 14px;
+
+                &.category {
+                    font-size: 15px;
+                    font-weight: 600;
+                    color: var(--ion-color-primary);
+                }
+
+                &.floor {
+                    color: var(--serenity-text-secondary);
+                }
+
+                &.facilities {
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                    font-size: 13px;
+                    color: var(--serenity-text-secondary);
+
+                    ion-icon {
+                        font-size: 14px;
+                    }
+                }
+            }
+        }
+
+        .room-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--ion-color-light);
+            padding-top: 12px;
+
+            .price {
+                display: flex;
+                flex-direction: column;
+
+                .label {
+                    font-size: 11px;
+                    color: var(--serenity-text-secondary);
+                    margin-bottom: 2px;
+                }
+
+                .amount {
+                    font-size: 16px;
+                    font-weight: 700;
+                    color: var(--ion-color-primary);
+                }
+            }
+        }
+    }
+}
+
+// Dark Mode
+@media (prefers-color-scheme: dark) {
+
+    .filter-toolbar,
+    .stats-toolbar {
+        --background: var(--ion-background-color);
+    }
+
+    .rooms-container .room-card {
+        background: var(--ion-item-background);
+    }
+}

@@ -1,0 +1,154 @@
+// For information on how to create your own theme, please refer to:
+// https://ionicframework.com/docs/theming/
+
+/** Serenity Medical Center - Green & Gray Theme **/
+
+:root {
+  /** Primary - Emerald Green **/
+  --ion-color-primary: #10b981;
+  --ion-color-primary-rgb: 16, 185, 129;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #059669;
+  --ion-color-primary-tint: #34d399;
+
+  /** Secondary - Cool Gray **/
+  --ion-color-secondary: #6b7280;
+  --ion-color-secondary-rgb: 107, 114, 128;
+  --ion-color-secondary-contrast: #ffffff;
+  --ion-color-secondary-contrast-rgb: 255, 255, 255;
+  --ion-color-secondary-shade: #4b5563;
+  --ion-color-secondary-tint: #9ca3af;
+
+  /** Tertiary - Dark Emerald **/
+  --ion-color-tertiary: #059669;
+  --ion-color-tertiary-rgb: 5, 150, 105;
+  --ion-color-tertiary-contrast: #ffffff;
+  --ion-color-tertiary-contrast-rgb: 255, 255, 255;
+  --ion-color-tertiary-shade: #047857;
+  --ion-color-tertiary-tint: #10b981;
+
+  /** Success **/
+  --ion-color-success: #10b981;
+  --ion-color-success-rgb: 16, 185, 129;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #059669;
+  --ion-color-success-tint: #34d399;
+
+  /** Warning **/
+  --ion-color-warning: #f59e0b;
+  --ion-color-warning-rgb: 245, 158, 11;
+  --ion-color-warning-contrast: #ffffff;
+  --ion-color-warning-contrast-rgb: 255, 255, 255;
+  --ion-color-warning-shade: #d97706;
+  --ion-color-warning-tint: #fbbf24;
+
+  /** Danger **/
+  --ion-color-danger: #ef4444;
+  --ion-color-danger-rgb: 239, 68, 68;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #dc2626;
+  --ion-color-danger-tint: #f87171;
+
+  /** Light - Soft Gray **/
+  --ion-color-light: #f3f4f6;
+  --ion-color-light-rgb: 243, 244, 246;
+  --ion-color-light-contrast: #1f2937;
+  --ion-color-light-contrast-rgb: 31, 41, 55;
+  --ion-color-light-shade: #e5e7eb;
+  --ion-color-light-tint: #f9fafb;
+
+  /** Medium - Mid Gray **/
+  --ion-color-medium: #9ca3af;
+  --ion-color-medium-rgb: 156, 163, 175;
+  --ion-color-medium-contrast: #ffffff;
+  --ion-color-medium-contrast-rgb: 255, 255, 255;
+  --ion-color-medium-shade: #6b7280;
+  --ion-color-medium-tint: #d1d5db;
+
+  /** Dark - Charcoal **/
+  --ion-color-dark: #1f2937;
+  --ion-color-dark-rgb: 31, 41, 55;
+  --ion-color-dark-contrast: #ffffff;
+  --ion-color-dark-contrast-rgb: 255, 255, 255;
+  --ion-color-dark-shade: #111827;
+  --ion-color-dark-tint: #374151;
+}
+
+/** Medical Theme Custom Colors **/
+:root {
+  --serenity-green: #10b981;
+  --serenity-green-dark: #059669;
+  --serenity-green-light: #34d399;
+  --serenity-gray: #6b7280;
+  --serenity-gray-dark: #4b5563;
+  --serenity-gray-light: #9ca3af;
+  --serenity-background: #f9fafb;
+  --serenity-card-bg: #ffffff;
+  --serenity-text-primary: #1f2937;
+  --serenity-text-secondary: #6b7280;
+}
+
+/** iOS Dark Mode **/
+@media (prefers-color-scheme: dark) {
+  .ios body {
+    --ion-background-color: #111827;
+    --ion-background-color-rgb: 17, 24, 39;
+
+    --ion-text-color: #f9fafb;
+    --ion-text-color-rgb: 249, 250, 251;
+
+    --ion-color-step-50: #1f2937;
+    --ion-color-step-100: #374151;
+    --ion-color-step-150: #4b5563;
+    --ion-color-step-200: #6b7280;
+    --ion-color-step-250: #9ca3af;
+    --ion-color-step-300: #d1d5db;
+    --ion-color-step-350: #e5e7eb;
+    --ion-color-step-400: #f3f4f6;
+    --ion-color-step-450: #f9fafb;
+    --ion-color-step-500: #ffffff;
+
+    --ion-toolbar-background: #1f2937;
+    --ion-tab-bar-background: #1f2937;
+    
+    --serenity-background: #111827;
+    --serenity-card-bg: #1f2937;
+    --serenity-text-primary: #f9fafb;
+    --serenity-text-secondary: #9ca3af;
+  }
+}
+
+/** MD Dark Mode **/
+@media (prefers-color-scheme: dark) {
+  .md body {
+    --ion-background-color: #111827;
+    --ion-background-color-rgb: 17, 24, 39;
+
+    --ion-text-color: #f9fafb;
+    --ion-text-color-rgb: 249, 250, 251;
+
+    --ion-border-color: #374151;
+
+    --ion-color-step-50: #1f2937;
+    --ion-color-step-100: #374151;
+    --ion-color-step-150: #4b5563;
+    --ion-color-step-200: #6b7280;
+    --ion-color-step-250: #9ca3af;
+    --ion-color-step-300: #d1d5db;
+    --ion-color-step-350: #e5e7eb;
+    --ion-color-step-400: #f3f4f6;
+    --ion-color-step-450: #f9fafb;
+    --ion-color-step-500: #ffffff;
+
+    --ion-toolbar-background: #1f2937;
+    --ion-tab-bar-background: #1f2937;
+    
+    --serenity-background: #111827;
+    --serenity-card-bg: #1f2937;
+    --serenity-text-primary: #f9fafb;
+    --serenity-text-secondary: #9ca3af;
+  }
+}
